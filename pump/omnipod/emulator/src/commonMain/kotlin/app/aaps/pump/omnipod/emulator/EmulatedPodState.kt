@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 
 /**
- * All an emulated Omnipod Dash pod holds. Saved as JSON, so a test that kills the app can keep the pod as it was.
+ * All an emulated Omnipod pod holds. Saved as JSON, so the pod is the same after an app start.
  *
  * Insulin is counted in pulses of 0.05 U, as the pod does.
  */
@@ -30,6 +30,9 @@ class EmulatedPodState {
      */
     var pairedPodId: Int? = null
     var pairedControllerId: Int? = null
+
+    /** The key an Omnipod 5 pod checks the signature of a command with, from the pairing. Null: the pod checks none, as a Dash pod. */
+    var controllerPublicKey: ByteArray? = null
 
     /** The id the controller gave this pod with the "set unique id" command, or null before it. */
     var uniqueId: Int? = null
